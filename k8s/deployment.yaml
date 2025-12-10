@@ -15,8 +15,10 @@ spec:
     spec:
       containers:
         - name: k8s-demo-api
-          image: maxnavrotsky/k8s-demo-app:1.0.0
-          imagePullPolicy: IfNotPresent
+          # ВАЖЛИВО: Використовуємо ім'я твого локального образу
+          image: k8s-demo-app:1.0.0
+          # ВАЖЛИВО: Забороняємо скачування з інтернету, беремо з Minikube
+          imagePullPolicy: Never
           ports:
             - containerPort: 8080
           envFrom:
